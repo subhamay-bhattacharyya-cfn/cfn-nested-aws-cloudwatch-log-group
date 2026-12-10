@@ -1,19 +1,34 @@
 # CloudFormation Nested Stack Template : CloudWatch Log Group
 
-<!-- Row 1: Status - Most Important -->
-[![Release](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-cloudwatch-log-group/actions/workflows/release.yaml/badge.svg)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-cloudwatch-log-group)&nbsp;[![GitHub Repo](https://img.shields.io/badge/GitHub-Repository-blue?logo=github)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-cloudwatch-log-group)&nbsp;[![Issues](https://img.shields.io/github/issues/subhamay-bhattacharyya-cfn/cfn-nested-aws-cloudwatch-log-group)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-cloudwatch-log-group/issues)&nbsp;[![Last Commit](https://img.shields.io/github/last-commit/subhamay-bhattacharyya-cfn/cfn-nested-aws-cloudwatch-log-group)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-cloudwatch-log-group/commits)
+[![Release](https://img.shields.io/github/v/release/subhamay-bhattacharyya-cfn/cfn-nested-aws-cloudwatch-log-group?label=Release)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-cloudwatch-log-group/releases)&nbsp;[![Release Workflow](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-cloudwatch-log-group/actions/workflows/ci.yaml/badge.svg)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-cloudwatch-log-group/actions/workflows/ci.yaml)&nbsp;[![Issues](https://img.shields.io/github/issues/subhamay-bhattacharyya-cfn/cfn-nested-aws-cloudwatch-log-group)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-cloudwatch-log-group/issues)&nbsp;[![Last Commit](https://img.shields.io/github/last-commit/subhamay-bhattacharyya-cfn/cfn-nested-aws-cloudwatch-log-group)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-cloudwatch-log-group/commits)
 
 <!-- Row 2: Code Quality -->
-[![Top Language](https://img.shields.io/github/languages/top/subhamay-bhattacharyya-cfn/cfn-nested-aws-cloudwatch-log-group)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-cloudwatch-log-group)&nbsp;[![Commits](https://img.shields.io/github/commit-activity/t/subhamay-bhattacharyya-cfn/cfn-nested-aws-cloudwatch-log-group)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-cloudwatch-log-group/commits)
+[![Top Language](https://img.shields.io/badge/Languages-YAML-blue)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-cloudwatch-log-group)&nbsp;[![Commits](https://img.shields.io/github/commit-activity/t/subhamay-bhattacharyya-cfn/cfn-nested-aws-cloudwatch-log-group)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-cloudwatch-log-group/commits)
 
 <!-- Row 3: Tech Stack -->
-[![CloudFormation](https://img.shields.io/badge/CloudFormation-IaC-orange?logo=amazon&logoColor=white)](https://aws.amazon.com/cloudformation/)&nbsp;[![CloudWatch Logs](https://img.shields.io/badge/CloudWatch_Logs-Monitoring-blue?logo=amazon&logoColor=white)](https://aws.amazon.com/cloudwatch/)&nbsp;[![Built with Claude Code](https://img.shields.io/badge/Built_with-Claude_Code-D97757?logo=anthropic&logoColor=white)](https://claude.ai/)
+[![CloudFormation](https://img.shields.io/badge/CloudFormation-IaC-orange?logo=amazonaws&logoColor=white)](https://aws.amazon.com/cloudformation/)&nbsp;[![Built with Claude Code](https://img.shields.io/badge/Built_with-Claude_Code-D97757?logo=anthropic&logoColor=white)](https://claude.ai/)
 
 <!-- Row 4: Repository Info -->
 [![Files](https://img.shields.io/github/directory-file-count/subhamay-bhattacharyya-cfn/cfn-nested-aws-cloudwatch-log-group)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-cloudwatch-log-group)&nbsp;[![Repo Size](https://img.shields.io/github/repo-size/subhamay-bhattacharyya-cfn/cfn-nested-aws-cloudwatch-log-group)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-cloudwatch-log-group)&nbsp;[![Release Date](https://img.shields.io/github/release-date/subhamay-bhattacharyya-cfn/cfn-nested-aws-cloudwatch-log-group)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-cloudwatch-log-group/releases)
 
 <!-- Row 5: Custom Metrics -->
 [![Custom Endpoint](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/bsubhamay/3226d577c398433b77e5e326acb1cc91/raw/cfn-nested-aws-cloudwatch-log-group.json)](https://gist.github.com/subhamay-bhattacharyya/3226d577c398433b77e5e326acb1cc91)
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Template Files](#template-files)
+- [Template Features](#template-features)
+- [Parameters](#parameters)
+- [AWS Service Log Groups](#aws-service-log-groups)
+- [Outputs](#outputs)
+- [Usage](#usage)
+- [Log Group Naming Convention](#log-group-naming-convention)
+- [Best Practices Implemented](#best-practices-implemented)
+- [Supported Retention Periods](#supported-retention-periods)
+- [License](#license)
+
+---
 
 This repository contains a nested CloudFormation template for deploying CloudWatch Log Groups with flexible configuration, security best practices, and support for log retention and KMS encryption.
 
