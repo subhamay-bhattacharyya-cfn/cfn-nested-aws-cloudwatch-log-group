@@ -1,0 +1,100 @@
+AWSTemplateFormatVersion: '2010-09-09'
+
+Description: 'Nested CloudFormation template to create a CloudWatch Log Group with flexible configuration for retention and encryption'
+
+Parameters:
+  ProjectName:
+    Type: String
+    Default: "cfn-nested"
+    Description: Project name to use as a log group prefix
+    MinLength: 1
+    MaxLength: 20
+    AllowedPattern: "^[a-z0-9-]+$"
+    ConstraintDescription: Project name must be lowercase letters, numbers, and hyphens only
+
+  LogGroupBaseName:
+    Type: String
+    Default: 'application-logs'
+    Description: Base name for the CloudWatch Log Group
+
+  Environment:
+    Type: String
+    Default: 'devl'
+    AllowedValues: ['devl', 'test', 'prod']
+    Description: Deployment environment for the CloudWatch Log Group
+    AllowedPattern: "^[a-z0-9-]+$"
+
+  CiSuffix:
+    Type: String
+    Default: ''
+    Description: Optional CI suffix to append to the log group name
+
+  RetentionInDays:
+    Type: Number
+    Default: 7
+    Description: Log retention period in days
+    AllowedValues: [1, 3, 5, 7, 14, 30, 60, 90, 120, 150, 180, 365, 400, 545, 731, 1827, 3653]
+
+  KmsKeyIdOrAlias:
+    Type: String
+    Default: ''
+    Description: "Optional KMS Key for CloudWatch Log Group encryption. Use KMS key ARN format (arn:aws:kms:region:account:key/key-id) - aliases are not supported by CloudWatch Logs encryption context. Leave empty for AWS-managed encryption."
+
+  CustomLogGroupName:
+    Type: String
+    Default: ''
+    Description: "Optional custom log group name/path. If provided, this overrides the project-based naming convention. Example: /aws/lambda/my-function or /aws/codebuild/my-project. Leave empty to use project-based naming."
+
+Conditions:
+  HasCiSuffix: !Not [!Equals [!Ref CiSuffix, ""]]
+  HasCustomKmsKey: !Not [!Equals [!Ref KmsKeyIdOrAlias, ""]]
+  UseCustomLogGroupName: !Not [!Equals [!Ref CustomLogGroupName, ""]]
+
+Resources:
+  CloudWatchLogGroup:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      LogGroupName: !If
+        - UseCustomLogGroupName
+        - !Ref CustomLogGroupName
+        - !If
+          - HasCiSuffix
+          - !Sub '${ProjectName}-${LogGroupBaseName}-${Environment}-${AWS::Region}-${CiSuffix}'
+          - !Sub '${ProjectName}-${LogGroupBaseName}-${Environment}-${AWS::Region}'
+      RetentionInDays: !Ref RetentionInDays  # cfn-lint: disable=CW_LOGGROUP_RETENTION_PERIOD_CHECK
+      KmsKeyId: !If
+        - HasCustomKmsKey
+        - !Ref KmsKeyIdOrAlias
+        - !Ref AWS::NoValue
+      Tags:
+        - Key: Environment
+          Value: !Ref Environment
+        - Key: ManagedBy
+          Value: CloudFormation
+        - Key: ProjectName
+          Value: !Ref ProjectName
+
+Outputs:
+  LogGroupName:
+    Description: Name of the CloudWatch Log Group
+    Value: !Ref CloudWatchLogGroup
+
+  LogGroupArn:
+    Description: ARN of the CloudWatch Log Group
+    Value: !GetAtt CloudWatchLogGroup.Arn
+
+  LogGroupPath:
+    Description: Full path of the CloudWatch Log Group
+    Value: !If
+      - UseCustomLogGroupName
+      - !Ref CustomLogGroupName
+      - !If
+        - HasCiSuffix
+        - !Sub '/${ProjectName}/${LogGroupBaseName}/${Environment}/${AWS::Region}/${CiSuffix}'
+        - !Sub '/${ProjectName}/${LogGroupBaseName}/${Environment}/${AWS::Region}'
+
+  RetentionInDays:
+    Description: Log retention period in days
+    Value: !Ref RetentionInDays
